@@ -1,0 +1,37 @@
+/* Breakpoints */
+
+/* XS BREAKPOINT 
+   Hint : Smart watches */
+@media screen and (max-width: 639px) {
+  /* XS styles */
+}
+
+/* SM BREAKPOINT 
+   Hint : Smart phones */
+@media screen and (min-width: 640px) and (max-width: 767px) {
+  /* SM styles */
+}
+
+/* MD BREAKPOINT 
+   Hint : Tablets */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* MD styles */
+}
+
+/* LG BREAKPOINT 
+   Hint : Laptop Mac Air 13 inch */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  /* LG styles */
+}
+
+/* XL BREAKPOINT 
+   Hint : Laptop + */
+@media screen and (min-width: 1280px) and (max-width: 1535px) {
+  /* XL styles */
+}
+
+/* XXL BREAKPOINT 
+   Hint : Smart TV + */
+@media screen and (min-width: 1536px) {
+  /* XXL styles */
+}

@@ -1,0 +1,248 @@
+:root {
+  --bg: linear-gradient(135deg, #313750 0%, #2a2828 100%);
+  --card: #2d3341;
+  --muted: #9ca3af;
+  --accent: #ff7a59;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: var(--bg);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 95% !important;
+}
+
+/*  LOGO  */
+.app-logo {
+  position: fixed;
+  top: 23px;
+  right: 50px;
+  width: 70px;
+  z-index: 100;
+}
+
+/*  MENU TOGGLE BUTTON */
+.menu-toggle {
+  position: fixed;
+  left: 25px;
+  top: 42px;
+  background: #30304b;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 60;
+}
+
+.menu-toggle i {
+  font-size: 18px;
+}
+
+/*   SIDEBAR  */
+.sidebar {
+  position: fixed;
+  left: -320px;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  padding: 22px;
+  background: linear-gradient(180deg, #323f71 0%, #414243 100%);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.6);
+  transition: left 0.35s ease;
+  z-index: 70;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  margin-bottom: 18px;
+}
+
+.sidebar-title {
+  margin: 0;
+}
+
+.sidebar-close {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sidebar-links li {
+  list-style: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: 0.2s;
+}
+
+.sidebar-links li:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+}
+
+/*  MAIN CONTENT  */
+.app-main {
+  flex: 1;
+  padding: 28px 42px;
+  min-height: 100vh;
+}
+
+/*  SEARCH  */
+.search-box {
+  margin: 16px 0;
+}
+
+.search-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(50deg, #323f71 0%, #414243 100%);
+  color: #fff;
+  min-width: 0;
+}
+
+.small-input {
+  width: 120px !important;
+}
+
+/*  MEAL CARDS  */
+.meal-item .card {
+  background: var(--card) !important;
+  color: #fff;
+  height: 270px !important;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meal-item .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+}
+
+.meal-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.meal-item .card:hover .meal-thumb {
+  transform: scale(1.1);
+}
+
+.meal-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.fav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/*  CONTACT   */
+.contact-input {
+  margin-bottom: 10px;
+  background: linear-gradient(50deg, #a0a2a9 0%, #414243 100%);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.submit-btn {
+  width: 100%;
+}
+
+/*  MODAL  */
+.meal-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 120;
+}
+
+.meal-modal.hidden {
+  display: none;
+}
+
+.meal-modal-content {
+  background: linear-gradient(180deg, #53586b 0%, #414243 100%);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 95%;
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  color: #c0c0c0;
+}
+
+.meal-modal-img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.meal-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(105, 89, 89, 0.04);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+/*  RESPONSIVE  */
+@media (max-width: 900px) {
+  .meal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .meal-thumb {
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-toggle {
+    left: 12px;
+  }
+  .app-main {
+    padding: 18px;
+  }
+  .meal-thumb {
+    height: 150px;
+  }
+}
